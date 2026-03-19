@@ -32,12 +32,12 @@ export class EmployeePage {
   }
 
   async goto() {
-    await this.page.goto('https://opensource-demo.orangehrmlive.com/web/index.php/pim/viewEmployeeList');
+    await this.page.goto('pim/viewEmployeeList');
     await this.page.waitForLoadState('networkidle');
   }
 
   async gotoAddEmployee() {
-    await this.page.goto('https://opensource-demo.orangehrmlive.com/web/index.php/pim/addEmployee');
+    await this.page.goto('pim/addEmployee');
     await this.page.waitForLoadState('networkidle');
   }
 

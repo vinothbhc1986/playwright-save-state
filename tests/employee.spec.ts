@@ -6,9 +6,6 @@ test.describe('OrangeHRM - Employee (PIM) Management', () => {
   let employeePage: EmployeePage;
 
   test.beforeEach(async ({ page }) => {
-    const loginPage = new LoginPage(page);
-    await loginPage.goto();
-    await loginPage.loginAsAdmin();
     employeePage = new EmployeePage(page);
     await employeePage.goto();
   });

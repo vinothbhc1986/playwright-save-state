@@ -22,7 +22,7 @@ export class DashboardPage {
   }
 
   async goto() {
-    await this.page.goto('https://opensource-demo.orangehrmlive.com/web/index.php/dashboard/index');
+    await this.page.goto('dashboard/index');
     await this.page.waitForLoadState('networkidle');
   }
 

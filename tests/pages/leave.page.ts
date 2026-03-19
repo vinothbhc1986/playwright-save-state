@@ -26,17 +26,17 @@ export class LeavePage {
   }
 
   async gotoLeaveList() {
-    await this.page.goto('https://opensource-demo.orangehrmlive.com/web/index.php/leave/viewLeaveList');
+    await this.page.goto('leave/viewLeaveList');
     await this.page.waitForLoadState('networkidle');
   }
 
   async gotoApplyLeave() {
-    await this.page.goto('https://opensource-demo.orangehrmlive.com/web/index.php/leave/applyLeave');
+    await this.page.goto('leave/applyLeave');
     await this.page.waitForLoadState('networkidle');
   }
 
   async gotoMyLeave() {
-    await this.page.goto('https://opensource-demo.orangehrmlive.com/web/index.php/leave/myLeaveList');
+    await this.page.goto('leave/myLeaveList');
     await this.page.waitForLoadState('networkidle');
   }
 

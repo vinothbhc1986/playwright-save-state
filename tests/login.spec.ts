@@ -2,9 +2,8 @@ import { test, expect } from '@playwright/test';
 import { LoginPage } from './pages/login.page';
 import { DashboardPage } from './pages/dashboard.page';
 
-const BASE_URL = 'https://opensource-demo.orangehrmlive.com';
-
 test.describe('OrangeHRM - Login', () => {
+  test.use({ storageState: { cookies: [], origins: [] } });
   let loginPage: LoginPage;
 
   test.beforeEach(async ({ page }) => {

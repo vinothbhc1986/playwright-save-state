@@ -2,23 +2,10 @@ import { test, expect } from '@playwright/test';
 import { LoginPage } from './pages/login.page';
 
 test.describe('OrangeHRM - Admin Module', () => {
-  // test.beforeEach(async ({ page }) => {
-  //   const loginPage = new LoginPage(page);
-  //   await loginPage.goto();
-  //   await loginPage.loginAsAdmin();
-  //   await page.goto('https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewSystemUsers');
-  //   await page.waitForLoadState('networkidle');
-  // });
-
-    test('login and save state',async ({ page }) => {
-    const loginPage = new LoginPage(page);
-    await loginPage.goto();
-    await loginPage.loginAsAdmin();
-    await page.goto('https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewSystemUsers');
+  test.beforeEach(async ({ page }) => {
+    await page.goto('admin/viewSystemUsers');
     await page.waitForLoadState('networkidle');
-    await page.context().storageState({ path: 'user1.json' });
   });
-test.use({ storageState: 'user1.json' });
 
   test('should display User Management page', async ({ page }) => {
     await expect(page).toHaveURL(/.*admin\/viewSystemUsers.*/);
@@ -61,20 +48,20 @@ test.use({ storageState: 'user1.json' });
   });
 
   test('should navigate to Job Titles page', async ({ page }) => {
-    await page.goto('https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewJobTitleList');
+    await page.goto('admin/viewJobTitleList');
     await page.waitForLoadState('networkidle');
     await expect(page).toHaveURL(/.*admin\/viewJobTitleList.*/);
     await expect(page.locator('h5', { hasText: 'Job Titles' })).toBeVisible();
   });
 
   test('should navigate to Organization Structure page', async ({ page }) => {
-    await page.goto('https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewOrganizationGeneralInformation');
+    await page.goto('admin/viewOrganizationGeneralInformation');
     await page.waitForLoadState('networkidle');
     await expect(page).toHaveURL(/.*admin\/viewOrganizationGeneralInformation.*/);
   });
 
   test('should navigate to Locations page', async ({ page }) => {
-    await page.goto('https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewLocations');
+    await page.goto('admin/viewLocations');
     await page.waitForLoadState('networkidle');
     await expect(page).toHaveURL(/.*admin\/viewLocations.*/);
     await expect(page.locator('h5', { hasText: 'Locations' })).toBeVisible();

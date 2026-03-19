@@ -3,10 +3,7 @@ import { LoginPage } from './pages/login.page';
 
 test.describe('OrangeHRM - Recruitment Module', () => {
   test.beforeEach(async ({ page }) => {
-    const loginPage = new LoginPage(page);
-    await loginPage.goto();
-    await loginPage.loginAsAdmin();
-    await page.goto('https://opensource-demo.orangehrmlive.com/web/index.php/recruitment/viewJobVacancy');
+    await page.goto('recruitment/viewJobVacancy');
     await page.waitForLoadState('networkidle');
   });
 
@@ -25,7 +22,7 @@ test.describe('OrangeHRM - Recruitment Module', () => {
   });
 
   test('should display candidates list page', async ({ page }) => {
-    await page.goto('https://opensource-demo.orangehrmlive.com/web/index.php/recruitment/viewCandidates');
+    await page.goto('recruitment/viewCandidates');
     await page.waitForLoadState('networkidle');
     await expect(page).toHaveURL(/.*recruitment\/viewCandidates.*/);
     await expect(page.locator('.oxd-table')).toBeVisible();
@@ -39,10 +36,7 @@ test.describe('OrangeHRM - Recruitment Module', () => {
 
 test.describe('OrangeHRM - My Info Module', () => {
   test.beforeEach(async ({ page }) => {
-    const loginPage = new LoginPage(page);
-    await loginPage.goto();
-    await loginPage.loginAsAdmin();
-    await page.goto('https://opensource-demo.orangehrmlive.com/web/index.php/pim/viewMyDetails');
+    await page.goto('pim/viewMyDetails');
     await page.waitForLoadState('networkidle');
   });
 
@@ -63,25 +57,23 @@ test.describe('OrangeHRM - My Info Module', () => {
 
 test.describe('OrangeHRM - Performance Module', () => {
   test.beforeEach(async ({ page }) => {
-    const loginPage = new LoginPage(page);
-    await loginPage.goto();
-    await loginPage.loginAsAdmin();
+    // Navigate to performance module
   });
 
   test('should navigate to My Trackers', async ({ page }) => {
-    await page.goto('https://opensource-demo.orangehrmlive.com/web/index.php/performance/searchPerformanceTracker');
+    await page.goto('performance/searchPerformanceTracker');
     await page.waitForLoadState('networkidle');
     await expect(page).toHaveURL(/.*performance.*/);
   });
 
   test('should navigate to Manage Reviews', async ({ page }) => {
-    await page.goto('https://opensource-demo.orangehrmlive.com/web/index.php/performance/searchPerformanceReview');
+    await page.goto('performance/searchPerformanceReview');
     await page.waitForLoadState('networkidle');
     await expect(page).toHaveURL(/.*performance.*/);
   });
 
   test('should display search filters on Manage Reviews page', async ({ page }) => {
-    await page.goto('https://opensource-demo.orangehrmlive.com/web/index.php/performance/searchPerformanceReview');
+    await page.goto('performance/searchPerformanceReview');
     await page.waitForLoadState('networkidle');
     await expect(page.locator('button[type="submit"]')).toBeVisible();
   });
@@ -89,10 +81,7 @@ test.describe('OrangeHRM - Performance Module', () => {
 
 test.describe('OrangeHRM - Directory Module', () => {
   test.beforeEach(async ({ page }) => {
-    const loginPage = new LoginPage(page);
-    await loginPage.goto();
-    await loginPage.loginAsAdmin();
-    await page.goto('https://opensource-demo.orangehrmlive.com/web/index.php/directory/viewDirectory');
+    await page.goto('directory/viewDirectory');
     await page.waitForLoadState('networkidle');
   });
 

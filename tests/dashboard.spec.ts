@@ -6,10 +6,8 @@ test.describe('OrangeHRM - Dashboard', () => {
   let dashboard: DashboardPage;
 
   test.beforeEach(async ({ page }) => {
-    const loginPage = new LoginPage(page);
-    await loginPage.goto();
-    await loginPage.loginAsAdmin();
     dashboard = new DashboardPage(page);
+    await dashboard.goto();
   });
 
   test('should display the dashboard after login', async ({ page }) => {

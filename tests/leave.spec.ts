@@ -6,10 +6,8 @@ test.describe('OrangeHRM - Leave Management', () => {
   let leavePage: LeavePage;
 
   test.beforeEach(async ({ page }) => {
-    const loginPage = new LoginPage(page);
-    await loginPage.goto();
-    await loginPage.loginAsAdmin();
     leavePage = new LeavePage(page);
+    await leavePage.gotoLeaveList();
   });
 
   test('should display Leave List page', async ({ page }) => {
